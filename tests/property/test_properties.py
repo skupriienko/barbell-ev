@@ -1,10 +1,10 @@
-"""Property-based invariant tests for antifragile-barbell-pascal-ev."""
+"""Property-based invariant tests for barbell-ev."""
 
 from __future__ import annotations
 
 import random
 
-from antifragile_barbell_pascal_ev import (
+from barbell_ev import (
     evaluate_barbell,
     evaluate_pascal_wager,
     solve_scarcity_budget,

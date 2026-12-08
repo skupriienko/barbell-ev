@@ -1,12 +1,12 @@
-"""Fuzz tests for antifragile-barbell-pascal-ev."""
+"""Fuzz tests for barbell-ev."""
 
 from __future__ import annotations
 
 import json
 import random
 
-from antifragile_barbell_pascal_ev import solve_scarcity_budget, verify_stake_escrow
-from antifragile_barbell_pascal_ev.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
+from barbell_ev import solve_scarcity_budget, verify_stake_escrow
+from barbell_ev.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
 
 
 def test_fuzz_stake_arbitrary_dicts() -> None:

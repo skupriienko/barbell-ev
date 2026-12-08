@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "antifragile-barbell-pascal-ev"
-version = "0.1.0"
-description = "Zero-dependency Taleb 90/10 barbell allocator & hormetic stress tester, Pascal life-hour EV wager gate, loss-aversion milestone escrow verifier, and scarcity constraint solver."
+name = "barbell-ev"
+version = "0.1.1"
+description = "Eliminate fragile middle-ground bets and unpriced time risk with Taleb 90/10 barbell allocation, Pascal life-hour EV gates, loss-aversion milestone escrow checks, and hard scarcity budget solving."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -23,8 +23,8 @@ classifiers = [
 ]
 
 [project.scripts]
-antifragile-barbell-pascal-ev = "antifragile_barbell_pascal_ev.cli:main"
-antifragile-barbell-pascal-ev-mcp = "antifragile_barbell_pascal_ev.mcp_server:main"
+barbell-ev = "barbell_ev.cli:main"
+barbell-ev-mcp = "barbell_ev.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -49,6 +49,10 @@ warn_unused_configs = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/antifragile-barbell-pascal-ev"
+Repository = "https://github.com/skupriienko/barbell-ev"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/antifragile-barbell-pascal-ev/issues"
+Issues = "https://github.com/skupriienko/barbell-ev/issues"
+
+[tool.mutmut]
+paths_to_mutate = ["src/barbell_ev"]
+tests_dir = ["tests"]

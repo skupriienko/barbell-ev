@@ -1,64 +1,111 @@
-# antifragile-barbell-pascal-ev
+# barbell-ev
 
-[![CI](https://github.com/skupriienko/antifragile-barbell-pascal-ev/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/antifragile-barbell-pascal-ev/actions/workflows/ci.yml)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
-![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
-![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)
-[![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
+![Version](https://img.shields.io/badge/version-0.1.1-blue.svg) [![CI](https://github.com/skupriienko/barbell-ev/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/barbell-ev/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
-> Zero-dependency Taleb 90/10 barbell allocator & hormetic stress tester, Pascal life-hour EV wager gate, loss-aversion milestone escrow verifier, and scarcity constraint solver.
-
-## Why It Exists
-
-High-stakes engineering and capital decisions routinely fail from fragile middle-ground allocations, ignored time opportunity costs, and unverified commitment stakes. `antifragile-barbell-pascal-ev` codifies four asymmetric decision filters into a deterministic, zero-dependency CLI and MCP server.
-
-## First-Principles Architecture
-
-- **`barbell.py`**: `evaluate_barbell` — Taleb 90/10 barbell capital/time allocator and hormetic convexity stress tester.
-- **`pascal.py`**: `evaluate_pascal_wager` — Life-hour opportunity-cost and Pascal asymmetric expected-value wager gate.
-- **`stake.py`**: `verify_stake_escrow` — Loss-aversion milestone escrow contract verifier.
-- **`scarcity.py`**: `solve_scarcity_budget` — Hard resource/budget scarcity constraint solver via greedy efficiency knapsack.
-- **`cli.py` & `mcp_server.py`**: 6 CLI subcommands (`barbell`, `pascal-wager`, `verify-stake`, `solve-scarcity`, `selftest`, `version`) and 4 MCP tools.
+Capital, engineering time, and personal bets frequently cluster in fragile middle-ground commitments with unpriced downside. `barbell-ev` enforces Taleb 90/10 barbell allocation, Pascal life-hour expected-value gates, loss-aversion milestone escrow validation, and hard-scarcity knapsack budgeting.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/antifragile-barbell-pascal-ev.git"
+pip install -e . --no-build-isolation --no-deps
 ```
 
-## CLI Quickstart
+## Verified Quickstart
 
-```bash
-antifragile-barbell-pascal-ev barbell --total 10000 --safe 9000 --risky 1000 --json
-antifragile-barbell-pascal-ev pascal-wager --prob 0.15 --upside 50000 --downside 1000 --hours 20 --hourly-rate 50 --json
-antifragile-barbell-pascal-ev selftest
-```
-
-## Python API Quickstart
+### Python API (`examples/quickstart.py`)
 
 ```python
-from antifragile_barbell_pascal_ev import evaluate_barbell, evaluate_pascal_wager
+"""Quickstart example for barbell-ev."""
+from barbell_ev import (
+    ScarcityItem,
+    evaluate_barbell,
+    evaluate_pascal_wager,
+    solve_scarcity_budget,
+    verify_stake_escrow,
+)
 
-barbell_report = evaluate_barbell(total=10000.0, safe=9000.0, risky=1000.0)
-wager_report = evaluate_pascal_wager(prob=0.15, upside=50000.0, downside=1000.0, hours=20.0, hourly_rate=50.0)
+
+def main() -> None:
+    barbell = evaluate_barbell(total=100.0, safe=90.0, risky=10.0)
+    assert barbell.is_barbell_valid is True
+
+    wager = evaluate_pascal_wager(prob_upside=0.3, upside_value=5000.0, downside_cost=200.0, life_hours=5.0, hourly_rate=50.0)
+    assert wager.asymmetry_ratio > 2.0
+
+    scarcity = solve_scarcity_budget(
+        budget=10,
+        items=[
+            ScarcityItem(name="core-fix", cost=6, value=90.0, mandatory=True),
+            ScarcityItem(name="nice-to-have", cost=6, value=20.0, mandatory=False),
+        ],
+    )
+    assert scarcity.feasible is True and "core-fix" in scarcity.selected_items
+
+    escrow = verify_stake_escrow({
+        "participant_id": "alice",
+        "forfeit_recipient": "charity",
+        "stake_amount": 100.0,
+        "loss_aversion_multiplier": 2.0,
+        "milestones": [{"id": "m1", "deadline_days": 7, "weight": 1.0}],
+    })
+    assert escrow.valid is True
+    print("barbell-ev quickstart passed:", barbell.convexity_score, wager.decision)
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-## MCP Server Configuration
+Run the verified example:
 
-Add `antifragile-barbell-pascal-ev-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
+```bash
+python examples/quickstart.py
+```
+
+### CLI
+
+```bash
+barbell-ev --help
+```
+
+Available subcommands: `barbell`, `pascal-wager`, `verify-stake`, `solve-scarcity`, `selftest`, `version`
+
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "antifragile-barbell-pascal-ev": {
-      "command": "antifragile-barbell-pascal-ev-mcp",
+    "barbell-ev": {
+      "command": "barbell-ev-mcp",
       "args": []
     }
   }
 }
 ```
 
+## Technical Architecture & Specialist Reference
+
+Full technical specification: [docs/spec.md](docs/spec.md)
+
+- `barbell.py` — Taleb 90/10 barbell allocator (`evaluate_barbell`).
+- `pascal.py` — Pascal life-hour EV wager gate (`evaluate_pascal_wager`).
+- `stake.py` — Loss-aversion milestone escrow verifier (`verify_stake_escrow`).
+- `scarcity.py` — Hard scarcity 0/1 knapsack budget solver (`solve_scarcity_budget`).
+
+### Verification
+
+```bash
+pytest -q
+```
+
+## When NOT to Use
+
+Do not use `barbell-ev` as regulated financial advice or for high-frequency portfolio optimization.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
 ## License
 
-Licensed under **Apache-2.0** for open-source and **Community Seed** use (free for organizations with `<200` employees and `<$10M` annual revenue). See [`LICENSE`](LICENSE) and [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) for commercial SLA and enterprise licensing terms.
+Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for details.

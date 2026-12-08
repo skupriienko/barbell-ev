@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for antifragile-barbell-pascal-ev."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for barbell-ev."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .scarcity import solve_scarcity_budget
 from .stake import verify_stake_escrow
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
-SERVER_NAME = "antifragile-barbell-pascal-ev-mcp"
+SERVER_NAME = "barbell-ev-mcp"
 SERVER_VERSION = __version__
 MAX_PAYLOAD_BYTES = 4 * 1024 * 1024  # 4 MiB payload guard
 

@@ -1,8 +1,8 @@
-"""Unit tests for antifragile-barbell-pascal-ev."""
+"""Unit tests for barbell-ev."""
 
 from __future__ import annotations
 
-from antifragile_barbell_pascal_ev import (
+from barbell_ev import (
     evaluate_barbell,
     evaluate_pascal_wager,
     solve_scarcity_budget,

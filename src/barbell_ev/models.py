@@ -1,4 +1,4 @@
-"""Typed data models for antifragile-barbell-pascal-ev."""
+"""Typed data models for barbell-ev."""
 
 from __future__ import annotations
 

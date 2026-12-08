@@ -1,4 +1,4 @@
-"""antifragile-barbell-pascal-ev public API."""
+"""barbell-ev public API."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .pascal import evaluate_pascal_wager
 from .scarcity import solve_scarcity_budget
 from .stake import verify_stake_escrow
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "__version__",

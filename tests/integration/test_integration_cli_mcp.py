@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from antifragile_barbell_pascal_ev.cli import main as cli_main
-from antifragile_barbell_pascal_ev.mcp_server import (
+from barbell_ev.cli import main as cli_main
+from barbell_ev.mcp_server import (
     MCP_PROTOCOL_VERSION,
     TOOLS,
     serve_stdio,
