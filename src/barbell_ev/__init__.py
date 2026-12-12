@@ -14,7 +14,7 @@ from .pascal import evaluate_pascal_wager
 from .scarcity import solve_scarcity_budget
 from .stake import verify_stake_escrow
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "__version__",

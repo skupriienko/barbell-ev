@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "barbell-ev"
-version = "0.1.1"
+version = "0.1.2"
 description = "Eliminate fragile middle-ground bets and unpriced time risk with Taleb 90/10 barbell allocation, Pascal life-hour EV gates, loss-aversion milestone escrow checks, and hard scarcity budget solving."
 readme = "README.md"
 license = "Apache-2.0"
@@ -56,3 +56,6 @@ Issues = "https://github.com/skupriienko/barbell-ev/issues"
 [tool.mutmut]
 paths_to_mutate = ["src/barbell_ev"]
 tests_dir = ["tests"]
+
+[tool.setuptools.package-data]
+barbell_ev = ["py.typed"]
