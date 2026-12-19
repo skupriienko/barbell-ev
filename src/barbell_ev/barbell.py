@@ -26,9 +26,7 @@ def evaluate_barbell(
     risky_ratio = round(risky / total, 6)
 
     is_valid = (
-        fragile_middle <= 1e-6
-        and safe_ratio >= min_safe_ratio
-        and risky_ratio <= max_risky_ratio
+        fragile_middle <= 1e-6 and safe_ratio >= min_safe_ratio and risky_ratio <= max_risky_ratio
     )
 
     # Hormetic stress simulation: safe leg preserves 98% under crash,
